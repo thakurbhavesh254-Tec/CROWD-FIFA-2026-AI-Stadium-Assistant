@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Bus, Train, Car, Navigation, ShieldCheck, HelpCircle, 
-  MapPin, Coins, Zap, Leaf 
+  MapPin, Coins, Zap, Leaf, Bike, Footprints 
 } from 'lucide-react';
 import { TransportOption } from '../types';
 
@@ -102,6 +102,8 @@ export const TransportPlanner: React.FC<TransportProps> = ({ darkMode }) => {
       case 'Bus': return <Bus className="w-5 h-5" />;
       case 'Rideshare': return <Car className="w-5 h-5" />;
       case 'Taxi': return <Car className="w-5 h-5" />;
+      case 'Cycling': return <Bike className="w-5 h-5" />;
+      case 'Walking': return <Footprints className="w-5 h-5" />;
       default: return <Navigation className="w-5 h-5" />;
     }
   };

@@ -1,210 +1,314 @@
 # ⚽ CROWD FIFA 2026 AI Stadium Assistant
 
-Welcome to the **CROWD FIFA 2026 AI Stadium Assistant**, a state-of-the-art web application engineered to optimize crowd dynamics, wayfinding, accessibility, and emergency response for the FIFA World Cup 2026. This application is built as an interactive, highly responsive dashboard designed to serve three distinct personas: **Fans**, **Volunteers**, and **Stadium Organizers / Command Centers**.
+[![React](https://img.shields.io/badge/React-18.3-blue.svg)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-purple.svg)](https://vitejs.dev/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-cyan.svg)](https://tailwindcss.com/)
+[![Gemini AI](https://img.shields.io/badge/Google_Gemini-1.5_Flash-emerald.svg)](https://deepmind.google/technologies/gemini/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Welcome to the **CROWD FIFA 2026 AI Stadium Assistant**, a state-of-the-art web application engineered to optimize crowd dynamics, wayfinding, accessibility, multimodal transport, and emergency response for the FIFA World Cup 2026<sup>&reg;</sup>. 
+
+This application serves as an interactive, highly responsive connected stadium ecosystem designed for three key personas: **Matchday Fans**, **Ground Volunteers**, and **Stadium Organizers / Command Center Personnel**.
 
 ---
 
-## 🌟 Key Features
+## 🔗 Repository Details
 
-### 1. 🤖 AI Chat & Voice Assistant (`src/pages/AIAssistant.tsx`)
-*   **Multilingual Support**: Supports English, Spanish, French, German, Arabic, Portuguese, Japanese, and Hindi.
-*   **Real-time AI Chat**: Provides answers to complex stadium queries, ticket questions, food vendor wait times, and transportation options.
-*   **Voice Control Simulation**: Text-to-speech readouts and voice-activation indicators for hands-free queries.
+- **GitHub Repository**: [thakurbhavesh254-Tec/CROWD-FIFA-2026-AI-Stadium-Assistant](https://github.com/thakurbhavesh254-Tec/CROWD-FIFA-2026-AI-Stadium-Assistant)
+- **Host Stadium**: MetLife Stadium, East Rutherford, NJ (FIFA World Cup 2026 Final Venue)
+- **Live Local URL**: `http://localhost:5173/`
 
-### 2. 🗺️ Wayfinding & Interactive Navigation (`src/pages/Navigation.tsx`)
-*   **Multi-Level Maps**: Navigate Levels L1, L2, and L3.
-*   **Interactive POI Filter**: Quickly locate seats, food/merchandise stalls, washrooms, medical stations, charging bays, and prayer areas.
-*   **Bookmark Management**: Save frequently visited locations for fast access (e.g., your specific seat, parked gate).
+---
 
-### 3. 📊 Crowd Intelligence (`src/pages/CrowdIntelligence.tsx`)
-*   **Real-Time Queue Gauges**: Visually represents waiting times and crowd densities (Low, Medium, High, Critical) across different stadium gates.
-*   **Dynamic Recommendations**: AI-driven egress instructions that guide fans to alternate, less-congested gates.
+## 🌟 Key Features & Persona Capabilities
 
-### 4. 🚆 Multimodal Transport Planner (`src/pages/TransportPlanner.tsx`)
-*   **Transit Options**: Compares Metro, Bus, Taxi, Rideshare, Walking, and Cycling.
-*   **Green Metrics**: Automatically calculates travel duration, cost, and Carbon Footprint (kg CO₂).
-*   **Eco Points Wallet**: Rewards fans with redeemable Eco Points for using green transportation options.
+### 1. 🤖 Multilingual AI Chat & Voice Assistant (`src/pages/AIAssistant.tsx` & `src/components/AIChatWidget.tsx`)
+* **8 Languages Supported**: Instant switching between English (🇺🇸), Spanish (🇪🇸), French (🇫🇷), Portuguese (🇵🇹), German (🇩🇪), Arabic (🇸🇦), Hindi (🇮🇳), and Japanese (🇯🇵).
+* **Gemini 1.5 Flash Integration**: Real-time natural language query processing for seat locations, food concession lines, gate queues, EV chargers, and emergency paths.
+* **Smart Multilingual Fallback Engine**: Guarantees localized stadium guidance even when offline or without an active API key.
+* **Announcement Translator**: Translates venue loudspeaker announcements into any selected language.
+* **Audio Speech Reader**: Integrated Text-to-Speech (TTS) utilizing correct BCP 47 language tags (`es-ES`, `fr-FR`, `hi-IN`, `ja-JP`, etc.).
 
-### 5. ♿ Accessibility Center (`src/pages/Accessibility.tsx`)
-*   **Visual Corrections**: Integrates specialized color-blind filters (Deuteranopia, Protanopia, Tritanopia) directly via custom SVG color matrix overlay filters.
-*   **Font Scaling**: Instantly increases text size globally for visually impaired users.
-*   **Audio Assistance**: Toggles text-to-speech for screen-reader simulations.
+### 2. 🗺️ Wayfinding & Interactive Stadium Layout (`src/pages/Navigation.tsx`)
+* **Multi-Level Maps**: Interactive SVG canvas for Levels **L1**, **L2**, and **L3**.
+* **POI Filtering**: Filter waypoints by Category (*Seats, Food, Washrooms, Medical, Gates, Parking, Merch, VIP, Prayer, Charging*).
+* **Dynamic Route Overlay**: Draws visual shortest-path vector routes from Gate C to selected points with distance and time telemetry.
+* **Bookmark Manager**: Save seat numbers or entry gates for instant access.
 
-### 6. 🤝 Volunteer Dashboard (`src/pages/VolunteerDashboard.tsx`)
-*   **Real-Time Tasks**: A dedicated workspace for stadium volunteers to view and update tasks.
-*   **Incident Logging**: Track and resolve medical, crowd control, and facility issues on the ground.
+### 3. 📊 Crowd Intelligence & Gate Queue Analytics (`src/pages/CrowdIntelligence.tsx`)
+* **Real-Time Queue Gauges**: Live waiting time and density indicators (*Low, Medium, High, Critical*) for Gates A through E.
+* **Heatmap Canvas**: Interactive visual heatmap overlay of crowd density hotspots.
+* **Live Telemetry Loop**: Live background sync updating gate queues and timestamps every 10 seconds.
+* **AI Egress Advice**: Recommends low-density gates (e.g. Gate C/D) to bypass congestion at Gate B.
 
-### 7. 🏟️ Organizer Dashboard (`src/pages/OrganizerDashboard.tsx`)
-*   **Stadium Command Center**: Recharts visual analytics showing stadium occupancy, gate density profiles, and active incidents.
-*   **System Controls**: Trigger emergency announcements or modify queue parameters.
+### 4. 🚲 Multimodal Transit Planner (`src/pages/TransportPlanner.tsx`)
+* **6 Transport Modes**: Metro (🚆), Bus (🚌), Rideshare (🚗), Taxi (🚖), Cycling (🚴 **Bike icon**), and Walking (🚶 **Footprints icon**).
+* **Carbon Offset Calculator**: Calculates estimated kg CO₂ saved based on journey distance.
+* **Eco Points Reward**: Earn green points for utilizing sustainable transport options.
 
-### 8. 🚨 Emergency SOS & Help (`src/pages/EmergencyHelp.tsx`)
-*   **Instant Dispatch**: Two-tap emergency reporting for Medical or Security incidents.
-*   **SOS Live Tracking**: Live updates on volunteer/medical team ETA, and coordinates.
+### 5. 🌱 Sustainability & Eco Wallet (`src/pages/Sustainability.tsx`)
+* **Green Points Wallet**: Log water refills at stadium bottle hubs to earn +50 Eco Points.
+* **Rewards Store**: Redeem green points for commemorative cups, wrap combos, and merch discounts.
+* **Refill Locator**: Track nearby hydration columns and smart recycling bins.
+
+### 6. ♿ Inclusive Mobility & Accessibility (`src/pages/Accessibility.tsx`)
+* **Color Blind Simulation**: Live SVG color matrix filters (*Deuteranopia, Protanopia, Tritanopia*).
+* **Font Scaling**: Instant global switch between Standard and Large Text.
+* **AI Screen Reader**: Audio layout description generator for visually impaired guests.
+* **Elevator Status**: Real-time operating status of all elevator banks and wheelchair pickup bays.
+
+### 7. 🤝 Volunteer Operations Center (`src/pages/VolunteerDashboard.tsx`)
+* **Shift Task Dispatcher**: Manage tasks with status toggles (*Pending ➔ In Progress ➔ Completed*).
+* **Incident Logging**: Dispatch medical, crowd control, and facility issues to the control room.
+* **Lost & Found Log**: Register and track recovered property items.
+* **Coordinator Chat**: Two-way messaging with automatic coordinator response simulation.
+
+### 8. 🏟️ Organizer Command Center (`src/pages/OrganizerDashboard.tsx`)
+* **Recharts Dashboard**: Visual line charts for visitor attendance flow and bar charts for gate volume distribution.
+* **AI Operations Advisor**: One-click action triggers (*Deploy Shuttle Buses, Activate Reserve Gate Bays*).
+* **Medical Dispatch Tracker**: Monitor active medical requests and response times.
+
+### 9. 🚨 Emergency SOS System (`src/pages/EmergencyHelp.tsx`)
+* **One-Click Panic Alarm**: Sends distress signal with seat coordinates to Command Center and initiates audio evacuation prompts.
+* **Egress Safe Zones**: Pinpoints nearest ground-level exit corridors and Plaza Green A assembly area.
+* **Hotlines Directory**: One-touch dialing (`tel:`) for stadium safety, medical, and fire dispatch.
+
+### 10. 🎟️ Match Ticket Wallet & Gate Scanner (`src/components/QRCodeScanner.tsx`)
+* **Interactive Ticket Card**: Displays match Details (USA vs ENG), category, gate, seat location, and high-res QR code.
+* **Simulated Gate Camera Scanner**: Live scanning animation verifying ticket authenticity.
 
 ---
 
 ## 🏗️ System Architecture
 
-The following diagram outlines how the React components and global states interact with each other inside the application:
+The diagram below outlines how the React components, services, and state layers interact within the application:
 
 ```mermaid
 graph TD
-    %% Component Tree
-    App["App.tsx (Main Coordinator & Theme/Accessibility States)"] --> Navbar["Navbar.tsx (Header & Notifications)"]
-    App --> Footer["Footer.tsx (Quick Links & Navigation)"]
-    App --> AIChat["AIChatWidget.tsx (Persistent Floating AI)"]
-    App --> TicketModal["Ticket/QR Scanner Modal"]
+    %% Component Hierarchy
+    App["App.tsx (Main Coordinator & Global States: DarkMode, Voice, Language)"] --> Navbar["Navbar.tsx (Header, Emergency Button & Notification Center)"]
+    App --> Footer["Footer.tsx (Navigation Footer)"]
+    App --> AIChat["AIChatWidget.tsx (Persistent Floating AI Assistant Widget)"]
+    App --> TicketModal["QRCodeScanner.tsx (Match Ticket & Gate Scanner Modal)"]
     
-    %% Pages Node
-    App --> Pages["Active Page Router"]
+    %% Pages Router
+    App --> Pages["Active Page Renderer"]
     
-    subgraph Pages ["Pages (Main Content Area)"]
-        Home["Home.tsx (Match center & quick actions)"]
-        Assistant["AIAssistant.tsx (Voice & Chat queries)"]
-        Nav["Navigation.tsx (Wayfinding Map L1-L3)"]
-        Crowd["CrowdIntelligence.tsx (Gate Congestion Gauges)"]
-        Transport["TransportPlanner.tsx (Carbon & Eco-routes)"]
-        Access["Accessibility.tsx (Color blind SVG matrix & text scale)"]
-        Volunteer["VolunteerDashboard.tsx (Ground task manager)"]
-        Organizer["OrganizerDashboard.tsx (Recharts analytics & metrics)"]
-        SOS["EmergencyHelp.tsx (SOS dispatcher)"]
-        About["About.tsx (Project information)"]
+    subgraph Pages ["Pages (Main Application Modules)"]
+        Home["Home.tsx (Match Center & Live Stats Ticker)"]
+        Assistant["AIAssistant.tsx (AI Assistant & Announcement Translator)"]
+        Nav["Navigation.tsx (Interactive SVG Stadium Wayfinding Map)"]
+        Crowd["CrowdIntelligence.tsx (Gate Analytics & Heatmap Canvas)"]
+        Transport["TransportPlanner.tsx (Multimodal Transit & CO2 Calculator)"]
+        Sustain["Sustainability.tsx (Eco Points Wallet & Refill Hubs)"]
+        Access["Accessibility.tsx (Color blind SVG matrix & Audio Reader)"]
+        Volunteer["VolunteerDashboard.tsx (Ground Task & Incident Log)"]
+        Organizer["OrganizerDashboard.tsx (Recharts Command Analytics)"]
+        SOS["EmergencyHelp.tsx (One-Touch SOS Panic Alarm)"]
+        About["About.tsx (World Cup 2026 Host Cities Showcase)"]
     end
-    
-    %% Shared States Flow
-    classDef state fill:#4f46e5,stroke:#312e81,color:#fff;
-    classDef comp fill:#0f172a,stroke:#3b82f6,color:#fff;
-    
-    class App,Pages,Home,Assistant,Nav,Crowd,Transport,Access,Volunteer,Organizer,SOS,About comp;
+
+    %% Services Layer
+    subgraph Services ["Core Services & Helpers"]
+        AIService["aiService.ts (Gemini API & Smart Multilingual Fallback Engine)"]
+        FormattedText["FormattedText.tsx (Clean Markdown Parser)"]
+    end
+
+    Assistant --> AIService
+    AIChat --> AIService
+    Assistant --> FormattedText
+    AIChat --> FormattedText
 ```
 
 ---
 
 ## 🔄 System Workflows
 
-### 1. Multilingual AI Assistant Query Workflow
-This workflow displays how a user's typed or spoken request gets processed, translated, and answered by the AI Stadium Assistant:
+### 1. Multilingual AI Assistant Query & Fallback Workflow
+This workflow shows how user prompts in any language are processed via Gemini API or the smart multilingual fallback engine:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Fan as Fan / User
-    participant App as App.tsx / State Coordinator
-    participant AIA as AIAssistant.tsx
-    participant Trans as Translation Module
-    participant Brain as AI Stadium Knowledge Base
+    actor Fan as Matchday Fan
+    participant UI as AIAssistant / AIChatWidget
+    participant Service as aiService.ts
+    participant Gemini as Google Gemini 1.5 Flash API
+    participant Fallback as Smart Multilingual Engine
 
-    Fan->>AIA: Inputs query (e.g. "Où sont les toilettes?")
-    AIA->>App: Sends raw input & language detection request
-    App->>Trans: Detect language and translate query to English
-    Trans-->>App: English Translation ("Where are the washrooms?")
-    App->>Brain: Search context for METLIFE Stadium L1 Washrooms
-    Brain-->>App: Match found: "Near Section 112 & Section 140"
-    App->>Trans: Translate response back to user's language (French)
-    Trans-->>App: French Translation ("Près des sections 112 et 140")
-    App->>AIA: Deliver localized text answer
-    AIA->>Fan: Display message & trigger voice readback (TTS)
+    Fan->>UI: Selects Language (e.g. Spanish 🇪🇸) & asks query
+    UI->>Service: generateAIResponse(userMessage, history, "es")
+    alt Valid Gemini API Key Available
+        Service->>Gemini: POST generateContent (systemInstruction: "Respond in Spanish")
+        Gemini-->>Service: Returns AI Response in Spanish
+    else API Key Missing / Offline / Error
+        Service->>Fallback: matchMultilingualFallback(query, "es")
+        Fallback-->>Service: Matches keyword ("asiento", "puerta", "comida") & returns Spanish stadium facts
+    end
+    Service-->>UI: Returns formatted Markdown string
+    UI->>UI: Render via FormattedText component
+    UI->>Fan: Display response & trigger TTS Audio Readout (es-ES)
 ```
 
-### 2. Emergency SOS Reporting & Dispatch Workflow
-This workflow shows how a Fan triggers an SOS alarm, alerting the Organizer dashboard and dispatching a Volunteer to the incident location:
+### 2. Emergency SOS Reporting & Volunteer Dispatch Workflow
+This workflow illustrates how a fan's distress signal reaches the Organizer Dashboard and dispatches ground crew:
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Fan as Fan (In Distress)
-    participant SOS as EmergencyHelp.tsx (SOS Page)
-    participant Organizer as OrganizerDashboard.tsx
-    participant Volunteer as VolunteerDashboard.tsx (Ground Crew)
+    participant SOS as EmergencyHelp.tsx
+    participant Command as OrganizerDashboard.tsx
+    participant Ground as VolunteerDashboard.tsx
+    actor Volunteer as Ground Volunteer
 
-    Fan->>SOS: Presses "REQUEST MEDICAL AID" (SOS Alert)
-    SOS->>Organizer: Add active Critical incident (Location: Sec 114 Row F)
-    Note over Organizer: Organizer Dashboard triggers flash warning
-    Organizer->>Volunteer: Append task to Ground Crew queue
-    Note over Volunteer: Incident notification alerts volunteer phone
-    Volunteer->>Volunteer: Accepts task & updates status to "In Progress"
-    Volunteer-->>SOS: Broadcast GPS coordinates and ETA (e.g., 3 minutes)
-    SOS-->>Fan: Displays "Help is on the way (ETA: 3m)" & Volunteer Contact
-    Volunteer->>Fan: Arrives at Location, administers aid
-    Volunteer->>Organizer: Marks Incident as "Resolved"
+    Fan->>SOS: Clicks "TRIGGER PANIC ALARM"
+    SOS->>SOS: Play audio alert & display emergency exit Corridor 3
+    SOS->>Command: Dispatch Critical Incident (Seat 114, Row F)
+    Note over Command: Organizer Dashboard updates Active Medical KPI
+    Command->>Ground: Create High-Priority Incident & Task
+    Ground->>Volunteer: Notify Ground Volunteer with Seat Coordinates
+    Volunteer->>Ground: Updates Task Status to "In Progress"
+    Volunteer->>Fan: Arrives at Section 114 to administer aid
+    Volunteer->>Ground: Marks Task as "Completed" & Incident "Resolved"
 ```
 
-### 3. Intelligent Crowd Congestion & Egress Workflow
-This workflow displays how stadium occupancy data updates the dashboards in real-time, prompting egress modifications:
+### 3. Intelligent Crowd Congestion & Egress Routing Workflow
+This workflow details how gate queue telemetry updates crowd displays and routes fans away from congested gates:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Sensors as Gate Sensors / Turnstiles
-    participant Organizer as OrganizerDashboard.tsx
+    participant Gate as Gate B Turnstiles
     participant Crowd as CrowdIntelligence.tsx
-    participant App as App.tsx (Global Notifications)
-    actor Fan as Fan (Matchday App)
+    participant App as App.tsx (Notifications Drawer)
+    actor Fan as Matchday Fan
 
-    Sensors->>Organizer: Transmit entry/exit rate (Gate B: 120 people/min)
-    Note over Organizer: Organizer system detects Gate B waiting time exceeds 25 min
-    Organizer->>App: Broadcast Egress Warning Alert
-    App->>Fan: Pop-up notification: "🚨 Gate B Congested. Use Gate C or D"
-    Fan->>Crowd: Opens Crowd Intelligence page to check alternatives
-    Crowd-->>Fan: Displays visual gauge ("Gate B: Critical, Gate C: Low")
-    Fan->>Fan: Redirects path to exit via Gate C
+    Gate->>Crowd: Queue size surges to 245 (Wait time: 28 mins)
+    Note over Crowd: Gate B density flagged as "Critical"
+    Crowd->>App: Trigger Egress Warning Notification
+    App->>Fan: Display Bell Notification: "🚨 Gate B Congested. Use Gate C or D"
+    Fan->>Crowd: Opens Crowd Intelligence page & views Heatmap
+    Crowd-->>Fan: Highlights Gate B (Red Heatspot) vs Gate C (Green - 3m wait)
+    Fan->>Fan: Follows AI Routing recommendation to Gate C
+```
+
+### 4. Multimodal Transit & Carbon Offset Calculator Workflow
+This workflow demonstrates how fans evaluate transport options and earn Eco Points:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Fan as Eco-Conscious Fan
+    participant Planner as TransportPlanner.tsx
+    participant Wallet as Sustainability.tsx
+
+    Fan->>Planner: Opens Transport Planner & enters Distance (12 Miles)
+    Planner->>Planner: Calculates Rideshare CO2 (4.8 kg) vs Metro CO2 (0.36 kg)
+    Planner-->>Fan: Displays 6 transport modes (Metro, Bus, Rideshare, Taxi, Cycling 🚴, Walking 🚶)
+    Fan->>Planner: Selects Metro (Train) as recommended route
+    Fan->>Wallet: Logs Water Refill at Section 114 Hydration Hub
+    Wallet-->>Fan: Awards +50 Eco Points to Ticket Wallet
 ```
 
 ---
 
-## 🛠️ Local Development & Setup
+## 💻 Tech Stack & Dependencies
 
-Follow these commands to get the application running locally on your computer:
+- **Core Framework**: [React 18.3](https://reactjs.org/) + [TypeScript 5.5](https://www.typescriptlang.org/)
+- **Build Tool**: [Vite 5.4](https://vitejs.dev/)
+- **Styling**: [TailwindCSS 3.4](https://tailwindcss.com/) with Glassmorphism & HSL gradients
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Data Visualization**: [Recharts 2.12](https://recharts.org/)
+- **AI Integration**: [Google Gemini API (v1beta)](https://deepmind.google/technologies/gemini/)
+- **Testing**: [Vitest 2.0](https://vitest.dev/)
+
+---
+
+## 📁 Project Directory Structure
+
+```
+CROWD-FIFA-2026-AI-Stadium-Assistant/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── AIChatWidget.tsx         # Persistent floating AI chat widget
+│   │   ├── Footer.tsx               # Application footer with navigation
+│   │   ├── FormattedText.tsx        # Custom Markdown parser component
+│   │   ├── LiveMatchWidget.tsx      # Live match score ticker widget
+│   │   ├── Navbar.tsx               # Top navbar & notification center
+│   │   └── QRCodeScanner.tsx        # Match ticket & gate scanner modal
+│   ├── pages/
+│   │   ├── About.tsx                # World Cup 2026 host cities showcase
+│   │   ├── Accessibility.tsx        # Inclusive aids & colorblind matrix
+│   │   ├── AIAssistant.tsx          # Multilingual AI support hub & translator
+│   │   ├── CrowdIntelligence.tsx    # Live gate analytics & heatmap canvas
+│   │   ├── EmergencyHelp.tsx        # SOS panic alarm & hotline directory
+│   │   ├── Home.tsx                 # Matchday center & statistics ticker
+│   │   ├── Navigation.tsx           # Interactive SVG wayfinding stadium map
+│   │   ├── OrganizerDashboard.tsx   # Recharts command center dashboard
+│   │   ├── Sustainability.tsx       # Eco Points wallet & refill hub locator
+│   │   ├── TransportPlanner.tsx     # Multimodal travel & carbon calculator
+│   │   └── VolunteerDashboard.tsx   # Ground crew tasks & incident logging
+│   ├── services/
+│   │   └── aiService.ts             # Gemini API integration & fallback engine
+│   ├── test/
+│   │   ├── aiAssistant.test.tsx     # Multilingual AI service unit tests
+│   │   ├── App.test.tsx             # Application component tests
+│   │   └── setup.ts                 # Vitest test setup
+│   ├── types/
+│   │   └── index.ts                 # TypeScript data models & interfaces
+│   ├── App.tsx                      # Root application & global state provider
+│   ├── index.css                    # Tailwind CSS tokens & colorblind filters
+│   └── main.tsx                     # React application entrypoint
+├── .env                             # Environment variables (VITE_GEMINI_API_KEY)
+├── index.html                       # HTML5 entrypoint
+├── package.json                     # NPM dependencies & scripts
+├── push_repo.bat                    # Automated Git setup script
+├── tailwind.config.js               # Tailwind custom color palettes
+├── tsconfig.json                    # TypeScript compiler configuration
+└── vite.config.ts                   # Vite bundler configuration
+```
+
+---
+
+## 🚀 Local Development Setup
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed (version 18+ recommended).
+- [Node.js](https://nodejs.org/) (v18.0.0 or higher recommended)
+- [npm](https://www.npmjs.com/) (v9.0.0 or higher)
 
-### Installation Steps
-1. Clone or copy the project files to a local directory.
-2. Open your terminal in the project directory.
-3. Install the project dependencies:
+### Quick Start
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/thakurbhavesh254-Tec/CROWD-FIFA-2026-AI-Stadium-Assistant.git
+   cd CROWD-FIFA-2026-AI-Stadium-Assistant
+   ```
+
+2. **Install dependencies**:
    ```bash
    npm install
    ```
-4. Start the local Vite development server:
+
+3. **Start the development server**:
    ```bash
    npm run dev
    ```
-5. Open your browser and navigate to the URL provided in the terminal (typically `http://localhost:5173`).
+
+4. **Open in Browser**:
+   Navigate to `http://localhost:5173/` in your browser.
+
+5. **Run Unit Tests**:
+   ```bash
+   npx vitest run
+   ```
 
 ---
 
-## 🚀 Publishing to GitHub
+## 📜 License
 
-Since this sandbox environment cannot directly run Git commands on Windows due to system constraints, we have provided an automated helper script `push_repo.bat` in the root folder of the project.
+Distributed under the **MIT License**. See `LICENSE` for more information.
 
-### Method 1: Using the Automated Script (Recommended)
-1. Go to [GitHub](https://github.com/) and create a new repository named `CROWD-FIFA-2026-AI-Stadium-Assistant`. Do **not** initialize it with a README, license, or `.gitignore` (as these are already created).
-2. Copy the repository URL (e.g., `https://github.com/your-username/CROWD-FIFA-2026-AI-Stadium-Assistant.git`).
-3. Double-click the file `push_repo.bat` in the project root folder.
-4. Paste your GitHub repository URL when prompted, then press **Enter**.
-5. The script will initialize Git, commit all code, and push it directly to your GitHub repository!
-
-### Method 2: Manual Terminal Commands
-Alternatively, you can run these commands manually in your terminal/command prompt:
-
-```bash
-# 1. Initialize git
-git init
-
-# 2. Stage files
-git add .
-
-# 3. Create initial commit
-git commit -m "Initial commit of CROWD FIFA 2026 AI Stadium Assistant"
-
-# 4. Set branch to main
-git branch -M main
-
-# 5. Link your remote GitHub repository
-git remote add origin https://github.com/your-username/your-repo-name.git
-
-# 6. Push code to main
-git push -u origin main
-```
+&copy; 2026 **FIFA World Cup AI Stadium Assistant Project**. Jointly Hosted by USA 🇺🇸, Canada 🇨🇦, and Mexico 🇲🇽.

@@ -39,3 +39,8 @@ dist-ssr/
 
 # Notebook checkpoints
 .ipynb_checkpoints
+
+# Error logs
+error.txt
+fullerror.txt
+

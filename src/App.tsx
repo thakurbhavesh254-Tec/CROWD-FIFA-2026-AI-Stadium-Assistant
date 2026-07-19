@@ -20,6 +20,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<string>('home');
   const [darkMode, setDarkMode] = useState<boolean>(true);
   const [voiceEnabled, setVoiceEnabled] = useState<boolean>(false);
+  const [selectedLang, setSelectedLang] = useState<string>('en');
   const [largeText, setLargeText] = useState<boolean>(false);
   const [colorBlindMode, setColorBlindMode] = useState<string>('none');
   
@@ -128,7 +129,7 @@ export default function App() {
       </button>
 
       {/* Floating AI Chatbot Widget */}
-      <AIChatWidget darkMode={darkMode} />
+      <AIChatWidget darkMode={darkMode} selectedLang={selectedLang} setSelectedLang={setSelectedLang} />
 
       {/* Main Content Area */}
       <main className="flex-grow pt-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
@@ -145,6 +146,8 @@ export default function App() {
             darkMode={darkMode}
             voiceEnabled={voiceEnabled}
             setVoiceEnabled={setVoiceEnabled}
+            selectedLang={selectedLang}
+            setSelectedLang={setSelectedLang}
             recentSearches={recentSearches}
             addRecentSearch={addRecentSearch}
           />
