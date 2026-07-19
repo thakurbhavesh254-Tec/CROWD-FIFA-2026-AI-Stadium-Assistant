@@ -16,7 +16,7 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
   };
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     if (scanning) {
       timeout = setTimeout(() => {
         setScanning(false);
@@ -31,18 +31,16 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
       <div className="flex bg-white/5 p-1 rounded-xl mb-4">
         <button
           onClick={() => setActiveTab('ticket')}
-          className={`flex-1 py-2 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
-            activeTab === 'ticket' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
-          }`}
+          className={`flex-1 py-2 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all ${activeTab === 'ticket' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
+            }`}
         >
           <Ticket className="w-4 h-4" />
           My Ticket
         </button>
         <button
           onClick={() => setActiveTab('scan')}
-          className={`flex-1 py-2 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
-            activeTab === 'scan' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
-          }`}
+          className={`flex-1 py-2 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all ${activeTab === 'scan' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
+            }`}
         >
           <Scan className="w-4 h-4" />
           Gate Scanner
@@ -54,7 +52,7 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
           {/* Ticket Card */}
           <div className="relative w-full max-w-sm rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-5 text-white">
             <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl pointer-events-none" />
-            
+
             {/* Ticket Header */}
             <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
               <div>
@@ -106,7 +104,7 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
               <QrCode className="w-36 h-36 text-slate-950" />
               <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none" />
             </div>
-            
+
             <div className="text-center mt-2">
               <span className="text-[9px] text-gray-400 tracking-wider">TICKET ID: 4810F-02D51-B3464</span>
             </div>
@@ -127,7 +125,7 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
             {scanning ? (
               <div className="absolute inset-x-2 h-0.5 bg-purple-500 animate-bounce top-1/2 shadow-[0_0_8px_#a855f7]" />
             ) : null}
-            
+
             {scanResult ? (
               <div className="flex flex-col items-center gap-2 text-emerald-400 animate-fade-in p-4 text-center">
                 <ShieldCheck className="w-10 h-10 animate-scale-up" />
@@ -145,11 +143,10 @@ export const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ darkMode }) => {
           <button
             onClick={startScanning}
             disabled={scanning}
-            className={`w-full mt-5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all shadow-md ${
-              scanning 
-                ? 'bg-purple-500/25 text-purple-300 cursor-not-allowed border border-purple-500/20' 
-                : 'bg-purple-600 hover:bg-purple-500 text-white'
-            }`}
+            className={`w-full mt-5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all shadow-md ${scanning
+              ? 'bg-purple-500/25 text-purple-300 cursor-not-allowed border border-purple-500/20'
+              : 'bg-purple-600 hover:bg-purple-500 text-white'
+              }`}
           >
             {scanning ? 'Scanning System...' : 'Start Camera Scan'}
           </button>
